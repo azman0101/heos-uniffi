@@ -35,7 +35,16 @@ env:
   CARGO_NDK_VERSION: '4.1.2'
 
 jobs:
+  supply-chain-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 scripts/supply-chain-audit.py --root .
+
   apk:
+    needs: supply-chain-audit
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
